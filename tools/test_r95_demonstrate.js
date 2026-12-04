@@ -1,0 +1,5 @@
+'use strict';
+const fs=require('fs'),assert=require('node:assert/strict'),N=require('../lab/web/nexo-3d');
+const raw=fs.readFileSync('lab/assets/nexo/doctor.glb'),m=N.parse(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength));let checks=0;const ok=x=>{assert.ok(x);checks++};const base=N.pose(m,'Idle',.3),p=N.profile('discover','result',{instrument:'pipette',observed:'well-0-A',target:'well-0-B'}),ref=JSON.stringify(base);
+for(let i=0;i<=120;i++){const t=i/60,a=N.demonstrate(m,base,p,t);ok(JSON.stringify(base)===ref);ok(N.demonstrate(m,base,p,t,true)===base);ok(N.demonstrate(m,base,p,t,false,true)===base);for(let j=0;j<a.length;j++){ok(a[j].q.every(Number.isFinite));ok(Math.abs(Math.hypot(...a[j].q)-1)<.0001);if(!/^(Shoulder|UpperArm|LowerArm|Wrist)\.R$/.test(m.nodes[j].name))ok(a[j]===base[j]);}if(t<=.35||t>=1.55)ok(a===base);else ok(a.some((n,j)=>n.q.some((v,k)=>Math.abs(v-base[j].q[k])>1e-6)));}
+ok(N.demonstrate(m,base,{...p,target:'read-0'},.9)===base);ok(N.demonstrate(m,base,{...p,observed:''},.9)===base);console.log(JSON.stringify({status:'pass',checks}));

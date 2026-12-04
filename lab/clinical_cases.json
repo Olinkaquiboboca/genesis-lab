@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "ruleVersion": "r4+clinical-v1",
+  "cases": [
+    {
+      "id": "hbb.investigate",
+      "status": "preview",
+      "title": "O mistério das hemoglobinas",
+      "pillar": "Diagnosticar",
+      "modes": [
+        "quick",
+        "clinical",
+        "free"
+      ],
+      "methods": [
+        "hemoglobin.pattern",
+        "dna.HBB"
+      ],
+      "sourceIds": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "completionPolicy": "hbb_evidence_linked_care_v1",
+      "ruleVersion": "r4+clinical-v1",
+      "stages": [
+        "briefing",
+        "hypothesis",
+        "hemoglobin",
+        "mechanism",
+        "dna",
+        "care",
+        "recap"
+      ],
+      "optionalScenes": [
+        "hbb.cell",
+        "hbb.protein",
+        "hbb.hbf_reference"
+      ],
+      "subjectPolicy": "family_with_independent_reference",
+      "review": "human_review_pending"
+    },
+    {
+      "id": "g6pd.safety",
+      "status": "preview",
+      "ruleVersion": "r4+clinical-v1",
+      "review": "human_review_pending",
+      "modes": [
+        "quick",
+        "clinical",
+        "free"
+      ],
+      "title": "Uma defesa invisível",
+      "pillar": "Segurança terapêutica",
+      "methods": [
+        "collection.context",
+        "dna.G6PD"
+      ],
+      "sourceIds": [
+        "F5"
+      ]
+    },
+    {
+      "id": "cyp.therapy",
+      "status": "preview",
+      "ruleVersion": "r4+clinical-v1",
+      "review": "human_review_pending",
+      "modes": [
+        "quick",
+        "clinical",
+        "free"
+      ],
+      "title": "O mesmo remédio, a mesma decisão?",
+      "pillar": "Tratamento",
+      "methods": [
+        "therapy.context",
+        "dna.CYP2C19"
+      ],
+      "sourceIds": [
+        "F6"
+      ]
+    },
+    {
+      "id": "dm2.prevention",
+      "status": "preview",
+      "milestone": "M4",
+      "ruleVersion": "r4+clinical-v1",
+      "review": "human_review_pending",
+      "modes": [
+        "quick",
+        "clinical",
+        "free"
+      ],
+      "title": "Mesmo histórico, futuros diferentes?",
+      "pillar": "Prevenção",
+      "methods": [
+        "prevention.context",
+        "glucose.record"
+      ],
+      "sourceIds": [
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "anemia.differential",
+      "status": "preview",
+      "milestone": "M6",
+      "title": "O mesmo cansaço, causas diferentes",
+      "pillar": "Diagnóstico",
+      "ruleVersion": "r4+clinical-v1",
+      "review": "human_review_pending",
+      "modes": [
+        "quick",
+        "clinical",
+        "free"
+      ],
+      "methods": [
+        "anemia.context",
+        "anemia.differential_record"
+      ],
+      "sourceIds": [
+        "F10",
+        "F3"
+      ]
+    },
+    {
+      "id": "abo.transfusion",
+      "status": "preview",
+      "ruleVersion": "r4+clinical-v1",
+      "review": "human_review_pending",
+      "modes": [
+        "quick",
+        "clinical",
+        "free"
+      ],
+      "title": "Uma gota antes da transfusão",
+      "pillar": "Segurança transfusional",
+      "methods": [
+        "abo.antiA",
+        "abo.antiB"
+      ],
+      "sourceIds": [
+        "F7"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "F2",
+      "title": "NHLBI — Sickle Cell Disease: Causes and Risk Factors",
+      "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes"
+    },
+    {
+      "id": "F3",
+      "title": "Ministério da Saúde — PCDT Doença Falciforme (2024)",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-falciforme/view"
+    },
+    {
+      "id": "F4",
+      "title": "NHLBI — Sickle Cell Trait",
+      "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/sickle-cell-trait"
+    },
+    {
+      "id": "F5",
+      "title": "CPIC — G6PD and medication use",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10281211/"
+    },
+    {
+      "id": "F6",
+      "title": "CPIC — CYP2C19 and clopidogrel (2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287492/"
+    },
+    {
+      "id": "F7",
+      "title": "Canadian Blood Services — Pre-transfusion testing",
+      "url": "https://professionaleducation.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing"
+    },
+    {
+      "id": "F8",
+      "title": "Sociedade Brasileira de Diabetes — Diagnóstico de diabetes mellitus (ed. 2026)",
+      "url": "https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/"
+    },
+    {
+      "id": "F9",
+      "title": "NIDDK — Insulin Resistance & Prediabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance"
+    },
+    {
+      "id": "F10",
+      "title": "OMS — Uso da ferritina para avaliação do estado de ferro (2020)",
+      "url": "https://www.who.int/publications/i/item/9789240000124"
+    },
+    {
+      "id": "F11",
+      "title": "Steinberg et al. — Fetal hemoglobin in sickle cell anemia: a glass half full? (2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24222332/"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),S=require('../lab/web/abo-surface.js');
+let count=0;const eq=(a,b)=>{assert.deepEqual(a,b);count++};const throws=f=>{assert.throws(f);count++};
+for(const group of S.groups)for(const reagent of S.reagents){let start=S.blank(group,reagent),r=S.inspect(start),positive=group.includes(reagent);eq(r.bound,false);eq(r.match,positive);eq(r.antigens,group==='O'?['H']:group==='AB'?['A','B']:[group]);let s=S.apply(start,{type:'toggle'});eq(S.inspect(s).bound,positive);eq(start.applied,false);eq(S.apply(s,{type:'toggle'}),start);for(const g of S.groups){let t=S.apply(s,{type:'group',value:g});eq(t,{group:g,reagent,applied:false});}for(const q of S.reagents){let t=S.apply(s,{type:'reagent',value:q});eq(t,{group,reagent:q,applied:false});}}
+throws(()=>S.blank('X'));throws(()=>S.blank('A','X'));throws(()=>S.apply(S.blank(),{type:'invalid'}));throws(()=>S.apply({group:'X',reagent:'A',applied:false},{type:'toggle'}));console.log(JSON.stringify({status:'pass',checks:count,combinations:8}));

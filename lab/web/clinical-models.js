@@ -1,0 +1,16 @@
+'use strict';
+/* RC3 — local schematic meshes. No anatomy scans, kinetics or clinical values. */
+const ClinicalModels=(()=>{
+ const norm=a=>{let l=Math.hypot(...a)||1;return a.map(x=>x/l);},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ // Longitudinal sections, closed at both ends; one topology for all transition frames.
+ function surface(point,rows=32,cols=24){const v=[],ix=[];for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){let t=i/rows,p=2*Math.PI*j/cols,q=point(t,p),tt=Math.max(.0001,Math.min(.9999,t));let u=sub(point(Math.min(1,tt+.00005),p),point(Math.max(0,tt-.00005),p)),w=sub(point(tt,p+.0001),point(tt,p-.0001)),n=norm(cross(w,u));v.push(...q,...n);}for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){let a=i*(cols+1)+j,b=a+cols+1;ix.push(a,a+1,b,a+1,b+1,b);}return {vertices:new Float32Array(v),indices:new Uint16Array(ix)};}
+ function cellShape(amount){let f=clamp(amount);return surface((u,p)=>{p=-p;let t=2*u-1,r=Math.sqrt(Math.max(0,1-t*t)),z=r*Math.cos(p),r2=t*t+z*z,y=r*Math.sin(p)*(.125+.75*r2-.30*r2*r2),a=1.42*t,w=.30*r*Math.cos(p),yy=.18*r*Math.sin(p),curved=[(1.04+w)*Math.sin(a),yy,(1.04+w)*Math.cos(a)-.55];return [t+(curved[0]-t)*f,y+(curved[1]-y)*f,z+(curved[2]-z)*f];});}
+ // Hand-built teaching silhouette: bulky head, narrowing body and tapered tail.
+ function pancreas(){return surface((u,p)=>{let r=Math.sqrt(Math.max(0,Math.sin(Math.PI*u))),head=.66*Math.exp(-((u-.17)**2)/.025),body=.35*(1-u)+.16,bulge=1+.065*Math.sin(19*p+34*u)+.045*Math.cos(27*u-7*p);let h=r*(head+body)*bulge;return [-1.85+3.7*u,.20*Math.sin(2*Math.PI*u)+.18*u+h*Math.cos(p)*.68,.18*Math.sin(Math.PI*u)+h*Math.sin(p)*.64];},48,32);}
+ // Same geometry, different overlays; each call is a demonstration independent of exams.
+ function stressObjects(reduced=false){const a=[];for(let i=0;i<2;i++){let x=i?2.05:-2.05;a.push({id:i+1,kind:'rbc',p:[x,0,0],s:.80,rx:.86,ry:.12,color:reduced&&i?[.70,.24,.25]:[.82,.19,.22]});if(reduced){for(let j=0;j<4;j++){let q=(j-1.5)*.56;a.push({id:10+i*4+j,kind:'wbc',p:[x+q,.62+(j%2)*.09,.2],s:.105,rx:0,ry:0,color:[.99,.68,.22]});}if(i)for(let j=0;j<3;j++)a.push({id:30+j,kind:'wbc',p:[x+(j-1)*.37,-.26+(j%2)*.13,.72],s:.095,rx:0,ry:0,color:[1,.37,.08]});}}return a;}
+ const images=new Map();function projection(key){if(images.has(key))return images.get(key);const c=document.createElement('canvas');let pan=key.startsWith('pancreas'),stress=key.startsWith('stress'),receptor=key.startsWith('receptor');c.width=pan?260:640;c.height=pan?125:190;const mol=receptor?MolecularLab.plateletGeometry():null;let extra=pan?{pancreas:pancreas()}:mol?mol.meshes:{};let renderer=SpatialLab.software(c,extra,{transparentBackground:true});let objects=pan?[{id:1,kind:'pancreas',p:[0,0,0],s:1,rx:.12,ry:key.endsWith('side')?.85:.06,color:[.94,.62,.32],focus:true}]:stress?stressObjects(key.endsWith('on')):mol?mol.objects:[];try{renderer.draw(SpatialLab.camera({yaw:receptor?(key.endsWith('side')?.85:.14):0,pitch:receptor?.40:.13,distance:pan?3.4:receptor?4.6:4.0},c.width/c.height),objects);const url=c.toDataURL();images.set(key,url);return url;}finally{renderer.dispose();}}
+ return {surface,cellShape,pancreas,stressObjects,projection};
+})();
+if(typeof module!=='undefined')module.exports=ClinicalModels;

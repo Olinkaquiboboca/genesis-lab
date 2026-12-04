@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),V=require('../lab/web/nexo-voice');
+(async()=>{
+let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);checks++};const mem={};const storage={getItem:k=>mem[k]||null,setItem:(k,v)=>mem[k]=v};let status=[],played=[],events={},pending=[];const audio={currentTime:0,pause(){},play(){played.push(this.src);return new Promise(r=>pending.push(r));},addEventListener(k,f){events[k]=f}};
+let utterances=[],cancel=0;const br={voiceURI:'pt',name:'Voz teste',lang:'pt-BR',localService:true},remote={voiceURI:'remote',lang:'pt-BR',localService:false},foreign={voiceURI:'ptpt',lang:'pt-PT',localService:true};let list=[remote,foreign];const synth={getVoices:()=>list,speak:u=>utterances.push(u),cancel(){cancel++;}};class U{constructor(t){this.text=t;}}
+const deps={storage,synth,Utterance:U,pack:{name:'Teste',clips:{'Olá':'abcdef0123456789.mp3'},envelopes:{'abcdef0123456789.mp3':'fff'}}};const v=V.create(audio,s=>status.push(s),deps);
+v.say('DNA e HbS');eq(v.enabled,false);eq(utterances.length,0);v.toggle(true);eq(v.info().status,'unavailable');eq(played.length,0);eq(v.info().voices.length,0);
+list.push(br);v.say('DNA e HbS',true);eq(utterances.length,1);let first=utterances[0];eq(first.voice,br);eq(first.text,'D N A e hemoglobina S');first.onstart();eq(v.playing,true);eq(v.mouth,0);v.say('Nova cena');eq(cancel,1);first.onend();eq(v.info().status,'loading');utterances[1].onstart();eq(v.playing,true);v.stop();eq(v.playing,false);utterances[1].onerror();eq(v.info().status,'idle');
+v.say('Olá');eq(played.at(-1),'/nexo-natural/abcdef0123456789.mp3');pending.at(-1)();await Promise.resolve();eq(v.playing,true);eq(v.mouth,1);v.say('Outra cena');eq(v.info().source,'local');events.ended();eq(v.info().source,'local');
+v.configure({mode:'legacy',volume:.6});v.say(Object.keys(V.clips)[0],true);eq(played.at(-1),'/nexo/'+Object.values(V.clips)[0]);eq(audio.volume,.6);const old=pending.at(-1);v.toggle(false);old();await Promise.resolve();eq(v.playing,false);eq(v.info().status,'idle');
+const restored=V.create(audio,()=>{},deps);eq(restored.info().mode,'legacy');eq(restored.info().volume,.6);eq(restored.enabled,false);restored.configure({mode:'local'});restored.say('Olá');restored.toggle(true);eq(restored.info().source,'local');eq(utterances.at(-1).text,'Olá');restored.stop();
+console.log(JSON.stringify({status:'pass',checks}));})().catch(e=>{console.error(e);process.exit(1)});

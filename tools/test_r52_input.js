@@ -1,0 +1,7 @@
+'use strict';
+const assert=require('node:assert/strict'),I=require('../lab/web/interaction.js');let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);checks++};
+const d=new I.DropAssist(),a={},b={};
+eq(d.feed(a,false,true,false),false);eq(d.feed(a,true,true,false),true);eq(d.feed(a,false,true,false),true);eq(d.feed(a,false,true,true),false);eq(d.feed(a,false,true,false),false);eq(d.feed(a,true,true,false),true);eq(d.feed(b,false,true,false),false);eq(d.feed(a,true,true,false),true);eq(d.feed(a,false,false,false),false);eq(d.feed(a,false,true,false),false);eq(d.feed(a,true,true,false),true);d.reset();eq(d.feed(a,false,true,false),false);eq(d.feed(null,true,true,false),false);
+const f={present:true,x:.5,y:.5,ratio:.1,gesture:'thumb'};eq(I.intent(f,false).gesture,'thumb');eq(f.gesture,'thumb');eq(I.intent({...f,ratio:.7},false).gesture,'thumb');eq(I.intent({...f,ratio:.7},true).gesture,'point');eq(I.intent({...f,gesture:'point'},false).gesture,'point');
+let t=0,transfer=new I.Transfer();for(const r of [.7,.7,.1,.1])transfer.feed({...f,ratio:r,gesture:'point'},'src',false,t+=40);eq(transfer.phase,'held');eq(transfer.feed(I.intent(f,true),null,true,t+=40),null);eq(transfer.phase,'held');eq(transfer.feed(I.intent({...f,ratio:.7},true),null,true,t+=40),null);eq(transfer.feed(I.intent({...f,ratio:.7},true),null,true,t+=40),'src');eq(transfer.phase,'idle');
+console.log(JSON.stringify({status:'pass',checks}));

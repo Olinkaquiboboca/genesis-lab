@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "checks": [
+    "six primary map actions within 720p",
+    "area calibration through real polling and session persistence",
+    "pinch calibration through real polling",
+    "cancel and Escape preserve previous profile",
+    "manual fallback and recover",
+    "backdrop prevents click-through; no evidence writes",
+    "restore defaults for selected calibration only"
+  ],
+  "layouts": [
+    [
+      1280,
+      720
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "errors": [],
+  "transport": "DOM + real HTTP bridge + storage double"
+}

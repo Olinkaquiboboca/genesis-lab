@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "checks": [
+    "map closed and expanded, 6 visible primary targets on desktop; mobile horizontal overflow absent"
+  ],
+  "layouts": [
+    [
+      1280,
+      720,
+      false,
+      0
+    ],
+    [
+      1280,
+      720,
+      true,
+      6
+    ],
+    [
+      1366,
+      768,
+      false,
+      0
+    ],
+    [
+      1366,
+      768,
+      true,
+      6
+    ],
+    [
+      1920,
+      1080,
+      false,
+      0
+    ],
+    [
+      1920,
+      1080,
+      true,
+      6
+    ],
+    [
+      390,
+      844,
+      false,
+      0
+    ],
+    [
+      390,
+      844,
+      true,
+      6
+    ]
+  ],
+  "errors": [],
+  "transport": "DOM + real HTTP bridge + storage double"
+}

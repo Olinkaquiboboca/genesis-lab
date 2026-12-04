@@ -1,0 +1,27 @@
+{
+  "dry_run": true,
+  "gate": {
+    "id": "G0",
+    "name": "Baseline e inventário",
+    "human_required": false,
+    "criteria": [
+      "Preservar hash RC8 e checkpoint Git",
+      "Confirmar modelos, MCPs e Graphify; ausência documentada",
+      "Reproduzir tremor/pinça, silêncio e fluxo em testes e browser real; diferenciar reprodução física pendente",
+      "Mapear rotas, dependências, histórico e fonte; logs unitários/JS e screenshot antes"
+    ]
+  },
+  "status": "READY",
+  "supervisor": "gpt-6.2-sol",
+  "worker": "gpt-6-sol",
+  "cycles": 1,
+  "timeout_min": 30,
+  "requires": [
+    "Codex CLI autenticado",
+    "projeto confiável",
+    "Git local",
+    "modelos disponíveis",
+    "MCPs/skills verificados"
+  ],
+  "note": "Não executou Codex, não alterou estado."
+}

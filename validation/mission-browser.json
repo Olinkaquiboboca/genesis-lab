@@ -1,0 +1,324 @@
+{
+  "status": "pass",
+  "checks": [
+    "r88-welcome",
+    "manual 3D pause and resume",
+    "r88-dialogue",
+    "local audio played, optional dialogue response, mute and no evidence change",
+    "r87-family",
+    "clinical and original mission offered as explicit family choices",
+    "r87-predict",
+    "r88-blood",
+    "first visor is generic example, all four wells present",
+    "four volumetric assay wells",
+    "doctor and four wells share one depth-tested canvas",
+    "shared context loss restores independent wells",
+    "skeletal prop and current target",
+    "r89-reaction",
+    "observed evidence visor alongside tray, not overlapping",
+    "observed sample distinct from next target; reduced-motion attention",
+    "optional enlarged reaction preserves evidence and next action",
+    "pointer drag, prop handoff and reaction feedback",
+    "r87-type",
+    "four integrated visual clue choices, no redundant answer row",
+    "r87-blood-result",
+    "r87-drug-predict",
+    "r87-drug-ready",
+    "existing anatomical 3D mesh projected into both assay views",
+    "medicine context loss restores projected liver",
+    "capsule and port geometry rendered",
+    "medicine source keyboard focus; wrong drop leaves evidence unchanged",
+    "r90-mechanisms",
+    "exactly one DNA reader highlighted",
+    "DNA is the current stage after applying medicine; causal strip",
+    "optional replay does not register a new experiment",
+    "r88-dna-dialogue",
+    "capsule first, qualitative transformation, two genetic readings, one final visit",
+    "r87-drug-result",
+    "no premature result; actual class labels; both symbolic routes; animation and reduced motion",
+    "r87-decision",
+    "r87-finish",
+    "actor suspended in detour",
+    "r87-return",
+    "mission checkpoint saved"
+  ],
+  "layouts": [
+    [
+      "r88-welcome",
+      1280,
+      720
+    ],
+    [
+      "r88-welcome",
+      1366,
+      768
+    ],
+    [
+      "r88-welcome",
+      1920,
+      1080
+    ],
+    [
+      "r88-dialogue",
+      1280,
+      720
+    ],
+    [
+      "r88-dialogue",
+      1366,
+      768
+    ],
+    [
+      "r88-dialogue",
+      1920,
+      1080
+    ],
+    [
+      "r87-family",
+      1280,
+      720
+    ],
+    [
+      "r87-family",
+      1366,
+      768
+    ],
+    [
+      "r87-family",
+      1920,
+      1080
+    ],
+    [
+      "r87-predict",
+      1280,
+      720
+    ],
+    [
+      "r87-predict",
+      1366,
+      768
+    ],
+    [
+      "r87-predict",
+      1920,
+      1080
+    ],
+    [
+      "r88-blood",
+      1280,
+      720
+    ],
+    [
+      "r88-blood",
+      1366,
+      768
+    ],
+    [
+      "r88-blood",
+      1920,
+      1080
+    ],
+    [
+      "r89-reaction",
+      1280,
+      720
+    ],
+    [
+      "r89-reaction",
+      1366,
+      768
+    ],
+    [
+      "r89-reaction",
+      1920,
+      1080
+    ],
+    [
+      "r87-type",
+      1280,
+      720
+    ],
+    [
+      "r87-type",
+      1366,
+      768
+    ],
+    [
+      "r87-type",
+      1920,
+      1080
+    ],
+    [
+      "r87-blood-result",
+      1280,
+      720
+    ],
+    [
+      "r87-blood-result",
+      1366,
+      768
+    ],
+    [
+      "r87-blood-result",
+      1920,
+      1080
+    ],
+    [
+      "r87-drug-predict",
+      1280,
+      720
+    ],
+    [
+      "r87-drug-predict",
+      1366,
+      768
+    ],
+    [
+      "r87-drug-predict",
+      1920,
+      1080
+    ],
+    [
+      "r87-drug-ready",
+      1280,
+      720
+    ],
+    [
+      "r87-drug-ready",
+      1366,
+      768
+    ],
+    [
+      "r87-drug-ready",
+      1920,
+      1080
+    ],
+    [
+      "r90-mechanisms",
+      1280,
+      720
+    ],
+    [
+      "r90-mechanisms",
+      1366,
+      768
+    ],
+    [
+      "r90-mechanisms",
+      1920,
+      1080
+    ],
+    [
+      "r88-dna-dialogue",
+      1280,
+      720
+    ],
+    [
+      "r88-dna-dialogue",
+      1366,
+      768
+    ],
+    [
+      "r88-dna-dialogue",
+      1920,
+      1080
+    ],
+    [
+      "r87-drug-result",
+      1280,
+      720
+    ],
+    [
+      "r87-drug-result",
+      1366,
+      768
+    ],
+    [
+      "r87-drug-result",
+      1920,
+      1080
+    ],
+    [
+      "r87-decision",
+      1280,
+      720
+    ],
+    [
+      "r87-decision",
+      1366,
+      768
+    ],
+    [
+      "r87-decision",
+      1920,
+      1080
+    ],
+    [
+      "r87-finish",
+      1280,
+      720
+    ],
+    [
+      "r87-finish",
+      1366,
+      768
+    ],
+    [
+      "r87-finish",
+      1920,
+      1080
+    ],
+    [
+      "r87-return",
+      1280,
+      720
+    ],
+    [
+      "r87-return",
+      1366,
+      768
+    ],
+    [
+      "r87-return",
+      1920,
+      1080
+    ]
+  ],
+  "errors": [],
+  "transport": "DOM + actual HTTP bridge + actual image bytes + storage test double",
+  "physical_webcam": false,
+  "visitor_study": false,
+  "native_blocker": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:33421/\nCall log:\n  - navigating to \"http://127.0.0.1:33421/\", waiting until \"load\"\n",
+  "actor_initial": {
+    "renderer": "cpu",
+    "clip": "Idle",
+    "time": 0,
+    "frames": 1,
+    "drawMs": 91.5,
+    "active": true,
+    "started": true,
+    "paused": false,
+    "triangles": 6488,
+    "instrument": "none",
+    "target": "",
+    "shared": {
+      "active": true,
+      "frames": 1,
+      "drawMs": 71.69999999925494,
+      "triangles": 6804,
+      "objects": 0,
+      "scene": "reception",
+      "renderer": "cpu"
+    }
+  },
+  "shared_initial": {
+    "active": true,
+    "frames": 15,
+    "drawMs": 13.699999999254942,
+    "triangles": 23140,
+    "objects": 0,
+    "scene": "blood",
+    "renderer": "cpu"
+  },
+  "scope": "core mission and return from deep mode; excludes second family/gesture segment"
+}

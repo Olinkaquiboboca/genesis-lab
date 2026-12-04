@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),N=require('../lab/web/nexo-3d.js');
+const b=fs.readFileSync('lab/assets/nexo/doctor.glb'),m=N.parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));let checks=0;const ok=(v,msg)=>{assert.ok(v,msg);checks++};
+let p=N.pose(m,'Idle',0),base=N.skin(m,p),eye=m.parts.find(x=>x.name==='Suit_Head'&&x.material==='Brown'),brow=m.parts.find(x=>x.name==='Suit_Head'&&x.material==='Hair_Brown');ok(eye.count===48);ok(brow.count===80);
+let profile=N.profile('curious','x'),closed=N.expression(2300,profile),open=N.expression(0,profile);ok(closed.blink===1);ok(open.blink===0);ok(closed.brow>0);ok(N.expression(2300,profile,true).blink===0);ok(N.expression(2300,profile,true).brow===0);ok(N.expression(2300,N.profile('consider','x')).brow<0);
+for(let t=0;t<10200;t+=17){const f=N.expression(t,profile);ok(f.blink>=0&&f.blink<=1);}
+const original=eye.pos.slice(),deformed=N.skin(m,p,undefined,undefined,false,closed);ok(eye.pos.every((v,i)=>v===original[i]),'source immutable');
+for(let part of m.parts){let a=part.start*3,z=(part.start+part.count)*3;let changed=deformed.positions.subarray(a,z).some((v,i)=>v!==base.positions[a+i]);ok(changed===(part===eye||part===brow),part.name+' '+part.material);}
+for(let i=0;i<deformed.normals.length;i+=3){ok(Number.isFinite(deformed.positions[i]+deformed.positions[i+1]+deformed.positions[i+2]));ok(Math.abs(Math.hypot(...deformed.normals.subarray(i,i+3))-1)<1e-4);}
+const extent=x=>{let z=[];for(let i=2;i<eye.pos.length;i+=3)z.push(N.facialZ(eye,eye.pos[i],x));return Math.max(...z)-Math.min(...z)};ok(extent(closed)<extent(open)*.07);
+let reset=N.skin(m,p,undefined,undefined,false,N.expression(2300,profile,true));ok(reset.positions.every((v,i)=>v===base.positions[i]));
+console.log(JSON.stringify({status:'pass',checks,eyeVertices:eye.count,browVertices:brow.count}));
+const V=require('../lab/web/nexo-voice');N.attachMouth(m);ok(m.mouth.count===17);ok(m.mouth.idx.length===48);const c=N.skin(m,p,undefined,undefined,false,{mouth:0,blink:0,brow:0}),o=N.skin(m,p,undefined,undefined,false,{mouth:1,blink:0,brow:0});ok(c.positions.subarray(0,m.mouth.start*3).every((x,i)=>x===o.positions[i]));ok(c.positions.subarray(m.mouth.start*3).some((x,i)=>x!==o.positions[m.mouth.start*3+i]));for(const file of Object.values(V.clips)){let peak=0;for(let t=0;t<10;t+=.04){const v=V.envelope(file,t);ok(v>=0&&v<=1);peak=Math.max(v,peak);}ok(peak>.4,file+' speech envelope');}ok(V.envelope('000.mp3',-1)===0);ok(V.envelope('000.mp3',Infinity)===0);ok(V.envelope('missing',1)===0);console.log(JSON.stringify({status:'pass',checks,voices:Object.keys(V.clips).length,mouthTriangles:16}));

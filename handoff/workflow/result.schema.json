@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate",
+    "decision",
+    "summary",
+    "next_task",
+    "reviewer",
+    "review_path",
+    "evidence_paths",
+    "open_blockers"
+  ],
+  "properties": {
+    "gate": {
+      "type": "string",
+      "enum": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "PASS_GATE",
+        "REWORK",
+        "WAIT_HUMAN",
+        "BLOCKED"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "next_task": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "review_path": {
+      "type": "string"
+    },
+    "evidence_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

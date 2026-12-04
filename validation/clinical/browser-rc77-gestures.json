@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "case": "anemia.differential",
+      "gesture_actions": 9,
+      "events": 7
+    },
+    {
+      "case": "dm2.prevention",
+      "gesture_actions": 9,
+      "events": 9
+    },
+    {
+      "case": "cyp.therapy",
+      "gesture_actions": 9,
+      "events": 7
+    }
+  ],
+  "actions": 27,
+  "errors": [],
+  "transport": "DOM real + ponte HTTP; quadros de câmera simulados via polling",
+  "distinct_thumbnails": 6,
+  "animation_final": true,
+  "reduced_motion": true,
+  "input_stats": {
+    "counts": {
+      "clicks": 24,
+      "drags": 0,
+      "thumbs": 3,
+      "clickCancels": 0,
+      "dragCancels": 0,
+      "trackingCancels": 0
+    },
+    "focus": null,
+    "held": false,
+    "selected": false,
+    "armed": false,
+    "orbit": false,
+    "calibration": null,
+    "bounds": null,
+    "pinch": null
+  }
+}

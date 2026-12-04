@@ -1,0 +1,459 @@
+{
+  "G6PD": [
+    "D"
+  ],
+  "X_trace": {
+    "maternal_allele": "D",
+    "maternal_chromosome": "X",
+    "maternal_copy_index": 0,
+    "paternal_allele": null,
+    "paternal_chromosome": "Y"
+  },
+  "clinical_summary": "O painel ilustra herança e diferenças biológicas que podem orientar investigação. Na prática, exames, indicação clínica e contexto também importam.",
+  "contributions": {
+    "ABO": [
+      {
+        "allele": "A",
+        "copy_index": 0,
+        "origin": "paterna",
+        "parent_id": "P02"
+      },
+      {
+        "allele": "O",
+        "copy_index": 1,
+        "origin": "materna",
+        "parent_id": "P05"
+      }
+    ],
+    "CYP2C19": [
+      {
+        "allele": "*1",
+        "copy_index": 0,
+        "origin": "paterna",
+        "parent_id": "P02"
+      },
+      {
+        "allele": "*17",
+        "copy_index": 1,
+        "origin": "materna",
+        "parent_id": "P05"
+      }
+    ],
+    "HBB": [
+      {
+        "allele": "S",
+        "copy_index": 1,
+        "origin": "paterna",
+        "parent_id": "P02"
+      },
+      {
+        "allele": "S",
+        "copy_index": 1,
+        "origin": "materna",
+        "parent_id": "P05"
+      }
+    ],
+    "OCA2": [
+      {
+        "allele": "R136Ter",
+        "copy_index": 1,
+        "origin": "paterna",
+        "parent_id": "P02"
+      },
+      {
+        "allele": "N",
+        "copy_index": 0,
+        "origin": "materna",
+        "parent_id": "P05"
+      }
+    ]
+  },
+  "data_sha256": "a8b5ac0a49afcb830299853548df6b4ba290a7739d98e9382a652fd439984fc5",
+  "disclaimer": "Simulação educacional de indivíduos fictícios; painel parcial, não diagnóstico, prescrição, prognóstico ou previsão de resposta individual. XX/XY é uma simplificação cromossômica, não determina identidade de gênero.",
+  "engine_version": "genesis-r3.0",
+  "findings": [
+    {
+      "accessible": {
+        "explanation": "Herdou duas cópias S.",
+        "label": "Anemia falciforme (HbSS)"
+      },
+      "clinical": "Diagnóstico e acompanhamento especializado; existem intervenções como hidroxiureia conforme avaliação e protocolo.",
+      "id": "HBB_SS",
+      "label": "Anemia falciforme (HbSS)",
+      "locus": "HBB",
+      "route": "hbb_hbss",
+      "scope": "Somente alelos A e S; não contempla HbC, beta-talassemia, gravidade ou sintomas individuais.",
+      "technical": {
+        "explanation": "HbS desoxigenada pode polimerizar, causando falcização, hemólise e vaso-oclusão; intensidade variável.",
+        "refs": [
+          "HBB_VARIANT",
+          "HBB_REVIEW",
+          "HBB_SUS"
+        ]
+      }
+    },
+    {
+      "accessible": {
+        "explanation": "Grupo sanguíneo ABO A.",
+        "label": "Grupo A"
+      },
+      "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+      "id": "ABO_A",
+      "label": "Grupo A",
+      "locus": "ABO",
+      "route": "abo_a",
+      "scope": "Classes funcionais simplificadas; H (FUT1) funcional assumido; sem subgrupos, Rh, transfusões recentes ou compatibilidade clínica.",
+      "technical": {
+        "explanation": "Antígenos eritrocitários previstos no modelo: A. A e B são codominantes; O não gera antígenos A/B.",
+        "refs": [
+          "ABO_REVIEW",
+          "ABO_LIMITS"
+        ]
+      }
+    },
+    {
+      "accessible": {
+        "explanation": "Herdou uma cópia com a variante estudada.",
+        "label": "Portador da variante OCA2"
+      },
+      "clinical": "A orientação genética pode esclarecer a transmissão de variantes recessivas.",
+      "id": "OCA2_NR",
+      "label": "Portador da variante OCA2",
+      "locus": "OCA2",
+      "route": "oca2_portador",
+      "scope": "Somente a variante R136Ter e uma cópia funcional assumida; não representa outras formas de albinismo, pigmentação normal, cor dos olhos ou gravidade visual.",
+      "technical": {
+        "explanation": "Modelo recessivo; uma cópia funcional assumida. Não se deduz cor de pele/olhos.",
+        "refs": [
+          "OCA2_VARIANT",
+          "OCA_REVIEW",
+          "OCA2_MECHANISM"
+        ]
+      }
+    },
+    {
+      "accessible": {
+        "explanation": "Variantes podem alterar o funcionamento de uma enzima que processa medicamentos.",
+        "label": "Metabolizador rápido previsto"
+      },
+      "clinical": "O clopidogrel precisa de bioativação. A função reduzida de CYP2C19 pode reduzir sua ativação; a indicação clínica e outros fatores importam. Não se prevê resposta, dose nem escolha individual.",
+      "id": "cyp2c19-rápido",
+      "label": "Metabolizador rápido previsto",
+      "locus": "CYP2C19",
+      "route": "cyp2c19-clopidogrel",
+      "scope": "Três classes de haplótipos previamente definidos. Não se infere alelo estrela por um SNP isolado nem se prevê atividade medida.",
+      "technical": {
+        "alleles": {
+          "*1": "função normal assumida; haplótipo cadastrado",
+          "*17": "função aumentada; haplótipo cadastrado",
+          "*2": "sem função; haplótipo associado a splicing aberrante"
+        },
+        "chromosome": 10,
+        "diplotype": [
+          "*1",
+          "*17"
+        ],
+        "phenotype": "rápido",
+        "refs": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287492/",
+          "https://www.pharmvar.org/gene/CYP2C19"
+        ]
+      }
+    },
+    {
+      "accessible": {
+        "explanation": "Esta enzima ajuda as hemácias a se protegerem do estresse oxidativo.",
+        "label": "G6PD: deficiência prevista"
+      },
+      "clinical": "A atividade enzimática pode ser investigada por exame. Em heterozigotos XX a inativação do X torna a atividade variável; não é possível deduzi-la do genótipo sozinho. Exposições oxidantes podem precipitar hemólise em pessoas deficientes.",
+      "id": "g6pd-deficiência prevista",
+      "label": "G6PD: deficiência prevista",
+      "locus": "G6PD",
+      "route": "g6pd-oxidative-stress",
+      "scope": "N é cópia funcional assumida, D representa a variante Mediterranean cadastrada. Sem previsão de sintomas, atividade percentual ou resposta medicamentosa; somente XX/XY.",
+      "technical": {
+        "chromosome": "X",
+        "genotype": [
+          "D"
+        ],
+        "karyotype": "XY",
+        "phenotype": "deficiência prevista",
+        "refs": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10281211/",
+          "https://www.ncbi.nlm.nih.gov/clinvar/variation/100057/",
+          "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/"
+        ],
+        "variant": "NM_001042351.3:c.563C>T (p.Ser188Phe)"
+      }
+    }
+  ],
+  "genotypes": {
+    "ABO": [
+      "A",
+      "O"
+    ],
+    "CYP2C19": [
+      "*1",
+      "*17"
+    ],
+    "HBB": [
+      "S",
+      "S"
+    ],
+    "OCA2": [
+      "N",
+      "R136Ter"
+    ]
+  },
+  "joint_probability": "1/512",
+  "karyotype": "XY",
+  "legacy_r2": {
+    "catalog_sha256": "3330dcef9a812dcb6ddc79e6966bbf8d67fc32be7b47ebae5c16ecde1ec46b54",
+    "clinical_summary": "Genes ajudam a explicar características e orientar investigações; histórico, ambiente e exames também importam. Não simulamos resposta a tratamento.",
+    "disclaimer": "Simulação educacional de perfis fictícios; não é diagnóstico, genoma completo, nem previsão individual de sintomas, tratamento ou risco clínico.",
+    "engine_version": "genesis-multilocus-r2.0",
+    "findings": [
+      {
+        "clinical": "Diagnóstico e acompanhamento especializado; existem intervenções como hidroxiureia conforme avaliação e protocolo.",
+        "id": "HBB_SS",
+        "label": "Anemia falciforme (HbSS)",
+        "locus": "HBB",
+        "plain": "Herdou duas cópias S.",
+        "refs": [
+          "HBB_VARIANT",
+          "HBB_REVIEW",
+          "HBB_SUS"
+        ],
+        "route": "hbb_hbss",
+        "scope": "Somente alelos A e S; não contempla HbC, beta-talassemia, gravidade ou sintomas individuais.",
+        "technical": "HbS desoxigenada pode polimerizar, causando falcização, hemólise e vaso-oclusão; intensidade variável.",
+        "visual": null
+      },
+      {
+        "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+        "id": "ABO_A",
+        "label": "Grupo A",
+        "locus": "ABO",
+        "plain": "Grupo sanguíneo ABO A.",
+        "refs": [
+          "ABO_REVIEW",
+          "ABO_LIMITS"
+        ],
+        "route": "abo_a",
+        "scope": "Classes funcionais simplificadas; H (FUT1) funcional assumido; sem subgrupos, Rh, transfusões recentes ou compatibilidade clínica.",
+        "technical": "Antígenos eritrocitários previstos no modelo: A. A e B são codominantes; O não gera antígenos A/B.",
+        "visual": null
+      },
+      {
+        "clinical": "A orientação genética pode esclarecer a transmissão de variantes recessivas.",
+        "id": "OCA2_NR",
+        "label": "Portador da variante OCA2",
+        "locus": "OCA2",
+        "plain": "Herdou uma cópia com a variante estudada.",
+        "refs": [
+          "OCA2_VARIANT",
+          "OCA_REVIEW",
+          "OCA2_MECHANISM"
+        ],
+        "route": "oca2_portador",
+        "scope": "Somente a variante R136Ter e uma cópia funcional assumida; não representa outras formas de albinismo, pigmentação normal, cor dos olhos ou gravidade visual.",
+        "technical": "Modelo recessivo; uma cópia funcional assumida. Não se deduz cor de pele/olhos.",
+        "visual": {
+          "pigmentacao": "nao_determinada"
+        }
+      }
+    ],
+    "inheritance": {
+      "ABO": {
+        "chromosome": 9,
+        "contributions": [
+          {
+            "allele": "A",
+            "allele_metadata": {
+              "label": "A funcional",
+              "variant": "Classe funcional A, sem subalelo definido"
+            },
+            "copy_index": 0,
+            "origin": "paterna",
+            "parent_genotype": [
+              "A",
+              "O"
+            ],
+            "parent_id": "P02"
+          },
+          {
+            "allele": "O",
+            "allele_metadata": {
+              "label": "O não funcional",
+              "variant": "Classe funcional O, sem subalelo definido"
+            },
+            "copy_index": 1,
+            "origin": "materna",
+            "parent_genotype": [
+              "B",
+              "O"
+            ],
+            "parent_id": "P05"
+          }
+        ],
+        "finding_id": "ABO_A",
+        "genotype": [
+          "A",
+          "O"
+        ],
+        "probability": "1/4"
+      },
+      "HBB": {
+        "chromosome": 11,
+        "contributions": [
+          {
+            "allele": "S",
+            "allele_metadata": {
+              "fragment": "CCTGTGGAGAAG",
+              "label": "HbS",
+              "variant": "NM_000518.5:c.20A>T (p.Glu7Val; Glu6Val na proteína madura)"
+            },
+            "copy_index": 1,
+            "origin": "paterna",
+            "parent_genotype": [
+              "A",
+              "S"
+            ],
+            "parent_id": "P02"
+          },
+          {
+            "allele": "S",
+            "allele_metadata": {
+              "fragment": "CCTGTGGAGAAG",
+              "label": "HbS",
+              "variant": "NM_000518.5:c.20A>T (p.Glu7Val; Glu6Val na proteína madura)"
+            },
+            "copy_index": 1,
+            "origin": "materna",
+            "parent_genotype": [
+              "A",
+              "S"
+            ],
+            "parent_id": "P05"
+          }
+        ],
+        "finding_id": "HBB_SS",
+        "genotype": [
+          "S",
+          "S"
+        ],
+        "probability": "1/4"
+      },
+      "OCA2": {
+        "chromosome": 15,
+        "contributions": [
+          {
+            "allele": "R136Ter",
+            "allele_metadata": {
+              "label": "Variante de parada prematura",
+              "variant": "NM_000275.3:c.406C>T (p.Arg136Ter)"
+            },
+            "copy_index": 1,
+            "origin": "paterna",
+            "parent_genotype": [
+              "N",
+              "R136Ter"
+            ],
+            "parent_id": "P02"
+          },
+          {
+            "allele": "N",
+            "allele_metadata": {
+              "label": "Cópia funcional no modelo",
+              "variant": "Sem a variante estudada; funcionalidade assumida"
+            },
+            "copy_index": 0,
+            "origin": "materna",
+            "parent_genotype": [
+              "N",
+              "R136Ter"
+            ],
+            "parent_id": "P05"
+          }
+        ],
+        "finding_id": "OCA2_NR",
+        "genotype": [
+          "N",
+          "R136Ter"
+        ],
+        "probability": "1/2"
+      }
+    },
+    "joint_probability": "1/32",
+    "knowledge_sha256": "2c4c65438ab1c74c02dc355508012826069db56e6fb98447d7b8b9e4c4e85b19",
+    "parents": [
+      {
+        "code": "ATAAACGGATGA",
+        "genotypes": {
+          "ABO": [
+            "A",
+            "O"
+          ],
+          "HBB": [
+            "A",
+            "S"
+          ],
+          "OCA2": [
+            "N",
+            "R136Ter"
+          ]
+        },
+        "id": "P02"
+      },
+      {
+        "code": "GGTCCACGATAG",
+        "genotypes": {
+          "ABO": [
+            "B",
+            "O"
+          ],
+          "HBB": [
+            "A",
+            "S"
+          ],
+          "OCA2": [
+            "N",
+            "R136Ter"
+          ]
+        },
+        "id": "P05"
+      }
+    ],
+    "result_sha256": "1ecb0a7e511146359b1852c3bd8fba09939d98519484d60faabff46668b7a96e",
+    "seed": "00000000000000000000000000000000"
+  },
+  "parents": [
+    {
+      "CYP2C19": [
+        "*1",
+        "*2"
+      ],
+      "G6PD": [
+        "D"
+      ],
+      "code": "ATAAACGGATGA",
+      "id": "P02",
+      "karyotype": "XY"
+    },
+    {
+      "CYP2C19": [
+        "*1",
+        "*17"
+      ],
+      "G6PD": [
+        "D",
+        "N"
+      ],
+      "code": "GGTCCACGATAG",
+      "id": "P05",
+      "karyotype": "XX"
+    }
+  ],
+  "seed": "00000000000000000000000000000000",
+  "result_sha256": "2e3aec8e05b8c2e7282ab701fb9f9def6b4e01ef41166a275ae7ad70f736ccb5"
+}

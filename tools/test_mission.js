@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{Journey}=require('../lab/web/ux23-model.js'),M=require('../lab/web/mission.js');
+const pairs=JSON.parse(fs.readFileSync(0,'utf8'));let checks=0,equalBlood=0,equalDrug=0;const eq=(a,b)=>{assert.deepEqual(a,b);checks++};
+for(const ps of pairs){let s=Journey.blank(),events=[],original=JSON.stringify(ps);const send=e=>{s=Journey.apply(s,e,ps);events.push(e)};assert.throws(()=>Journey.apply(s,{type:'visit'},ps));checks++;
+ for(const [i,p] of ps.entries()){
+  for(const r of ['A','B']){let prev=JSON.stringify(s);eq(M.nextBlood(s,ps,Journey),{kind:'test',i,r});eq(JSON.stringify(s),prev);send({type:'abo',person:p.id,reagent:r});}
+  let a=Journey.aboReaction(s,p.id,'A').positive,b=Journey.aboReaction(s,p.id,'B').positive,g=Journey.aboGroup(s,p.id);eq(M.guess(a,b),g);eq(M.nextBlood(s,ps,Journey),{kind:'guess',i});send({type:'aboGuess',person:p.id,group:M.groups.find(x=>x!==g)});eq(M.nextBlood(s,ps,Journey),{kind:'guess',i});send({type:'aboGuess',person:p.id,group:g});}
+ eq(M.nextBlood(s,ps,Journey),{kind:'done'});for(const [i,p] of ps.entries()){eq(M.nextMedicine(s,ps,Journey),{kind:'read',i});send({type:'observe',person:p.id});}eq(M.nextMedicine(s,ps,Journey),{kind:'run'});send({type:'visit'});eq(M.nextMedicine(s,ps,Journey),{kind:'done'});const c=M.compare(s,ps,Journey);eq(c.bloodEqual,c.blood[0]===c.blood[1]);eq(c.medicine.equalClass,c.medicine.rows[0].class===c.medicine.rows[1].class);for(const row of c.medicine.rows)eq(typeof M.names[row.class],'string');eq(Journey.replay(events,ps),s);eq(JSON.stringify(ps),original);equalBlood+=Number(c.bloodEqual);equalDrug+=Number(c.medicine.equalClass);}
+assert(equalBlood>0&&equalBlood<pairs.length&&equalDrug>0&&equalDrug<pairs.length);console.log(JSON.stringify({status:'pass',families:pairs.length,checks,equalBlood,equalDrug}));

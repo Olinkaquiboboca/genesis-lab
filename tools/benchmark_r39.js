@@ -1,0 +1,12 @@
+'use strict';
+// Compare a previous implementation at fixed resolution. No browser/compositor in this benchmark.
+const assert=require('node:assert/strict'),{performance}=require('node:perf_hooks'),S=require('../lab/web/spatial-lab');
+function canvas(w,h){let pixels;return {width:w,height:h,getContext(){return {createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(im){pixels=im.data}}},pixels:()=>pixels};}
+const previous=process.argv[2]?require(require('node:path').resolve(process.argv[2])):null;
+const scene=(t,kind,aspect)=>{let cam=S.camera({yaw:.22+t*.17,pitch:.28,distance:5.9},aspect);return [cam,[S.vesselObject(cam),...S.microObjects(t,kind,S.particles(),0)]]};
+function compare(a,b){let n=a.length/4,sum=0,changed=0,large=0;for(let i=0;i<a.length;i+=4){let d=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));sum+=d;if(d)changed++;if(d>5)large++;}return {mean_max_channel_error:sum/n,changed_pixels:changed,over_5_levels:large,total_pixels:n};}
+let res=[];for(let [w,h] of [[640,240],[800,300]]){let c=canvas(w,h),d=canvas(w,h),e=canvas(w,h),r=S.software(c,{}, {referenceLOD:true}),opt=S.software(d),old=previous?.software(e),checks=[];for(let kind of S.kinds){let args=scene(.2,kind,w/h);r.draw(...args);opt.draw(...args);if(old){old.draw(...args);let err=compare(c.pixels(),e.pixels());assert(err.mean_max_channel_error<.2,JSON.stringify(err));checks.push({kind,...err});}assert(c.pixels().some((x,i)=>i%4===0&&x>80));}
+ let times={};for(let [name,renderer] of [['R38',old],['R39_same_LOD',r],['R39_adaptive_LOD',opt]]){if(!renderer)continue;let ts=[];for(let i=0;i<18;i++){let args=scene(i*.09,'rbc',w/h),start=performance.now();renderer.draw(...args);if(i>=4)ts.push(performance.now()-start);}ts.sort((a,b)=>a-b);times[name]={median_ms:+ts[Math.floor(ts.length/2)].toFixed(2),p90_ms:+ts[Math.floor(ts.length*.9)].toFixed(2)};}
+ res.push({resolution:[w,h],times,reference_pixels:checks,adaptive_stats:opt.stats()});r.dispose();opt.dispose();old?.dispose();}
+let cam=S.camera({yaw:0,pitch:0,distance:6},2);assert.equal(S.lodFor({id:0,kind:'rbc',p:[0,0,0],s:1},cam,200),2);assert.equal(S.lodFor({id:9,kind:'rbc',p:[0,0,-5],s:.3},cam,200),0);assert.equal(S.lodFor({id:9,focus:true,kind:'rbc',p:[0,0,-5],s:.3},cam,200),2);
+console.log(JSON.stringify({status:'pass',environment:'Node, CPU raster only; excludes DOM and putImageData display',results:res},null,2));

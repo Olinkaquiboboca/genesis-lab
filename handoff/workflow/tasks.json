@@ -1,0 +1,157 @@
+{
+  "note": "Paths são candidatos, supervisor concede escopo exclusivo por ciclo; não autoriza edição concorrente. Todos P0 até aprovação; expandir em subtarefas se necessário.",
+  "tasks": [
+    {
+      "id": "T00",
+      "gate": "G0",
+      "owner": "explorer",
+      "goal": "Mapear código, inventory, graphify e baseline real",
+      "paths": "handoff/evidence; leitura runtime",
+      "status": "TODO"
+    },
+    {
+      "id": "T01",
+      "gate": "G0",
+      "owner": "qa_engineer",
+      "goal": "Reproduzir RC8 e validar HTTP/CSP/Firefox/Chromium nativos",
+      "paths": "tools/; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T10",
+      "gate": "G1",
+      "owner": "gesture_engineer",
+      "goal": "Instrumentar latência e jitter; criar replay adversarial",
+      "paths": "lab/ux_camera.py; lab/ux24_camera.py; tools/; tests/",
+      "status": "TODO"
+    },
+    {
+      "id": "T11",
+      "gate": "G1",
+      "owner": "gesture_engineer",
+      "goal": "Filtro/ratio e máquina temporal; integração adaptadores",
+      "paths": "lab/web/interaction.js; clinical-input.js; app.js; lab/ux_camera.py",
+      "status": "TODO"
+    },
+    {
+      "id": "T12",
+      "gate": "G1",
+      "owner": "qa_engineer",
+      "goal": "Testar placas, gestos, fallback e preparar teste físico",
+      "paths": "tools/; tests/; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T20",
+      "gate": "G2",
+      "owner": "science_editor",
+      "goal": "Roteiro acessível piloto e falas essenciais",
+      "paths": "handoff/evidence; lab/web/case-dialogue.js; mission-dialogue.js (só autorizado)",
+      "status": "TODO"
+    },
+    {
+      "id": "T21",
+      "gate": "G2",
+      "owner": "audio_engineer",
+      "goal": "Amostras, licenças, manifest, áudio local e som",
+      "paths": "lab/web/nexo-voice.js; mission-audio.js; lab/assets; tools/build_rc74_voice.py",
+      "status": "TODO"
+    },
+    {
+      "id": "T22",
+      "gate": "G2",
+      "owner": "qa_engineer",
+      "goal": "Teste de áudio e escuta humana",
+      "paths": "tools/; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T30",
+      "gate": "G3",
+      "owner": "experience_designer",
+      "goal": "Direção artística, storyboard, shell/fluxo piloto",
+      "paths": "lab/web/case-scenes/anemia-story.js; case-view.js; case.css; clinical-shell.js",
+      "status": "TODO"
+    },
+    {
+      "id": "T31",
+      "gate": "G3",
+      "owner": "asset_artist",
+      "goal": "Ilustrações e feedback com fontes/Blender",
+      "paths": "lab/assets; lab/web/clinical-models.js; lab/web/illustrations.js",
+      "status": "TODO"
+    },
+    {
+      "id": "T32",
+      "gate": "G3",
+      "owner": "science_editor",
+      "goal": "Auditar linguagem, evidência e limites do caso",
+      "paths": "leitura runtime; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T33",
+      "gate": "G3",
+      "owner": "qa_engineer",
+      "goal": "Teste ciência/UX piloto com hardware e leigos",
+      "paths": "tools/; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T40",
+      "gate": "G4",
+      "owner": "experience_designer",
+      "goal": "Migrar os cinco casos sequencialmente sem uniformizar instrumentos",
+      "paths": "lab/web/case-scenes; case-expansion.js; case.css",
+      "status": "TODO"
+    },
+    {
+      "id": "T41",
+      "gate": "G4",
+      "owner": "asset_artist",
+      "goal": "Ilustrações distintas e reações por mecanismo",
+      "paths": "lab/assets; arquivos concedidos",
+      "status": "TODO"
+    },
+    {
+      "id": "T42",
+      "gate": "G4",
+      "owner": "audio_engineer",
+      "goal": "Cobertura de falas e feedback essenciais nos cinco casos",
+      "paths": "lab/assets; arquivos concedidos",
+      "status": "TODO"
+    },
+    {
+      "id": "T43",
+      "gate": "G4",
+      "owner": "qa_engineer",
+      "goal": "Regressão seis casos e modos de referência",
+      "paths": "tools/; tests/; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T50",
+      "gate": "G5",
+      "owner": "qa_engineer",
+      "goal": "Teste final offline, hardware/TV e performance",
+      "paths": "tools/; handoff/evidence",
+      "status": "TODO"
+    },
+    {
+      "id": "T51",
+      "gate": "G5",
+      "owner": "release_reviewer",
+      "goal": "Auditoria independente de ciência, mídia, gates e regressões",
+      "paths": "somente leitura runtime",
+      "status": "TODO"
+    },
+    {
+      "id": "T52",
+      "gate": "G5",
+      "owner": "supervisor",
+      "goal": "Integrar, congelar, empacotar e emitir decisão final",
+      "paths": "release local; sem publicação",
+      "status": "TODO"
+    }
+  ]
+}

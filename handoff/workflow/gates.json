@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "gates": [
+    {
+      "id": "G0",
+      "name": "Baseline e inventário",
+      "human_required": false,
+      "criteria": [
+        "Preservar hash RC8 e checkpoint Git",
+        "Confirmar modelos, MCPs e Graphify; ausência documentada",
+        "Reproduzir tremor/pinça, silêncio e fluxo em testes e browser real; diferenciar reprodução física pendente",
+        "Mapear rotas, dependências, histórico e fonte; logs unitários/JS e screenshot antes"
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "Entrada estável",
+      "human_required": true,
+      "criteria": [
+        "Replay ruído/FPS/dropout/drag e métricas antes/depois",
+        "Zero commits após perda e foco ambíguo, placas e fallback íntegros",
+        "Teste físico >=18/20 pinças, >=9/10 drag e joinha, 0 involuntárias, jitter/latência documentados"
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "Voz e identidade sonora",
+      "human_required": true,
+      "criteria": [
+        "Roteiro simples revisto e 3 amostras pt-BR licenciadas",
+        "Áudio real offline, autoplay, mute, cancelamento, legenda e feedback",
+        "Escuta e aprovação humana da voz e sons; sem eSpeak automático"
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "Piloto integrado anemia diferencial",
+      "human_required": true,
+      "criteria": [
+        "Storyboard curiosidade→experimento→descoberta→aplicação; ciência e fonte revisadas",
+        "Irmãos reais, quatro interpretações, imagens significativas, fluxo gestual e manual, sem scroll obrigatório",
+        "Leigos: >=80% compreendem (rubrica), primeira ação e tempo registrados; revisão científica humana"
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "Expansão para seis casos",
+      "human_required": true,
+      "criteria": [
+        "Cinco demais estações com mecânica própria e shell consistente; referências separadas",
+        "Testes adversariais de todos perfis/fluxos, vozes essenciais e mídias licenciadas",
+        "Teste humano de cada caso e validação científica das mudanças"
+      ]
+    },
+    {
+      "id": "G5",
+      "name": "Validação integrada e release",
+      "human_required": true,
+      "criteria": [
+        "Seis casos, missão rápida, placas, webcam, voz, offline e fallback no notebook/TV",
+        "Cinco sessões consecutivas, CPU/RSS/fluidez medidas, ciência e segurança revisadas",
+        "ZIP limpo, execução de extração, manifest, evidências, aprovação responsável real"
+      ]
+    }
+  ]
+}

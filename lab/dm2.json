@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "subjects": {
+    "ref:dm2:lia:v1": {
+      "age": 46,
+      "familyHistory": true,
+      "symptoms": "none_reported",
+      "context": "no_recent_tests",
+      "support": "shift_work",
+      "exam": {
+        "status": "not_available"
+      }
+    },
+    "ref:dm2:caio:v1": {
+      "age": 48,
+      "familyHistory": true,
+      "symptoms": "none_reported",
+      "context": "single_abnormal_test",
+      "support": "access_to_followup",
+      "exam": {
+        "status": "single_abnormal",
+        "test": "fasting_plasma_glucose",
+        "value": 132,
+        "unit": "mg/dL",
+        "confirmed": false
+      }
+    },
+    "ref:dm2:nina:v1": {
+      "age": 47,
+      "familyHistory": true,
+      "symptoms": "none_reported",
+      "context": "recent_screening",
+      "support": "access_to_followup",
+      "exam": {
+        "status": "within_reference",
+        "test": "fasting_plasma_glucose",
+        "value": 92,
+        "unit": "mg/dL",
+        "hba1c": 5.3
+      }
+    }
+  }
+}

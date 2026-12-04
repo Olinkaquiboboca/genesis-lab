@@ -1,0 +1,222 @@
+{
+  "version": "r2.0",
+  "description": "Perfis inteiramente fictícios e selecionados para a feira; não são uma amostra populacional.",
+  "profiles": [
+    {
+      "id": "P01",
+      "code": "CGTCACCCCATT",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "A"
+        ],
+        "ABO": [
+          "A",
+          "O"
+        ],
+        "OCA2": [
+          "N",
+          "N"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "code": "ATAAACGGATGA",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "S"
+        ],
+        "ABO": [
+          "A",
+          "O"
+        ],
+        "OCA2": [
+          "N",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "code": "TGTCGTTTTCGG",
+      "genotypes": {
+        "HBB": [
+          "S",
+          "S"
+        ],
+        "ABO": [
+          "A",
+          "B"
+        ],
+        "OCA2": [
+          "R136Ter",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "code": "ACTTCAACTGCA",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "A"
+        ],
+        "ABO": [
+          "O",
+          "O"
+        ],
+        "OCA2": [
+          "N",
+          "N"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "code": "GGTCCACGATAG",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "S"
+        ],
+        "ABO": [
+          "B",
+          "O"
+        ],
+        "OCA2": [
+          "N",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "code": "ACCTATGCCGTT",
+      "genotypes": {
+        "HBB": [
+          "S",
+          "S"
+        ],
+        "ABO": [
+          "B",
+          "B"
+        ],
+        "OCA2": [
+          "R136Ter",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "code": "CGTTGCTTAGAT",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "S"
+        ],
+        "ABO": [
+          "A",
+          "A"
+        ],
+        "OCA2": [
+          "N",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "code": "ACGTGAGCGAAC",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "A"
+        ],
+        "ABO": [
+          "B",
+          "O"
+        ],
+        "OCA2": [
+          "N",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "code": "GAAACTTCTAAG",
+      "genotypes": {
+        "HBB": [
+          "S",
+          "S"
+        ],
+        "ABO": [
+          "A",
+          "B"
+        ],
+        "OCA2": [
+          "N",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "code": "TTTCTATATAAC",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "S"
+        ],
+        "ABO": [
+          "O",
+          "O"
+        ],
+        "OCA2": [
+          "R136Ter",
+          "R136Ter"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "code": "GATACCGCCTAT",
+      "genotypes": {
+        "HBB": [
+          "S",
+          "S"
+        ],
+        "ABO": [
+          "B",
+          "B"
+        ],
+        "OCA2": [
+          "N",
+          "N"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "code": "ATAAGCGTGCCG",
+      "genotypes": {
+        "HBB": [
+          "A",
+          "A"
+        ],
+        "ABO": [
+          "A",
+          "A"
+        ],
+        "OCA2": [
+          "R136Ter",
+          "R136Ter"
+        ]
+      }
+    }
+  ]
+}

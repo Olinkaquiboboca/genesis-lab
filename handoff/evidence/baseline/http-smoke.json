@@ -1,0 +1,45 @@
+{
+  "mode": "real HTTP no-camera, not browser or webcam",
+  "routes": {
+    "/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 4634
+    },
+    "/clinical": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 4700
+    },
+    "/api/catalog": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5121
+    },
+    "/api/clinical/v1/cases": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 2070
+    },
+    "/api/ux-hand": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 304
+    },
+    "/api/clinical/v1/diagnostics": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 126
+    },
+    "/nexo/doctor.glb": {
+      "status": 200,
+      "content_type": "model/gltf-binary",
+      "bytes": 905556
+    },
+    "/sfx/discover.wav": {
+      "status": 200,
+      "content_type": "audio/wav",
+      "bytes": 26504
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "case": "g6pd.safety",
+      "gesture_actions": 19
+    },
+    {
+      "case": "abo.transfusion",
+      "gesture_actions": 17
+    },
+    {
+      "case": "hbb",
+      "gesture_actions": 19
+    }
+  ],
+  "actions": 59,
+  "errors": [],
+  "transport": "DOM real + ponte HTTP; quadros de câmera simulados via polling",
+  "optional_route": true,
+  "map_toggle": true,
+  "abo_drag": true,
+  "abo_loss_cancel": true,
+  "input_stats": {
+    "counts": {
+      "clicks": 55,
+      "drags": 1,
+      "thumbs": 0,
+      "clickCancels": 0,
+      "dragCancels": 1,
+      "trackingCancels": 1
+    },
+    "focus": null,
+    "held": false,
+    "selected": false,
+    "armed": false,
+    "orbit": false,
+    "calibration": null,
+    "bounds": null,
+    "pinch": null
+  }
+}

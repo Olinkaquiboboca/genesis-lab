@@ -1,0 +1,4 @@
+# Candidate pinned stack for Ubuntu 24.04, Python 3.12; not installed in this environment.
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21

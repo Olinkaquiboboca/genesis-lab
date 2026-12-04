@@ -1,0 +1,31 @@
+{
+  "mode": "synthetic Gate only, not full DOM or physical test",
+  "cases": {
+    "ideal": {
+      "commits": [
+        "a"
+      ],
+      "final_status": "Confirmado"
+    },
+    "short": {
+      "commits": [],
+      "final_status": "Faça a pinça"
+    },
+    "partial": {
+      "commits": [],
+      "final_status": "Faça a pinça"
+    },
+    "oscillation": {
+      "commits": [],
+      "final_status": "Faça a pinça"
+    },
+    "dropout": {
+      "commits": [],
+      "final_status": "Faça a pinça"
+    },
+    "target_cross": {
+      "commits": [],
+      "final_status": "Faça a pinça"
+    }
+  }
+}

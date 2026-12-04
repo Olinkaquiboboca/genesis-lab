@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict'),{Transfer}=require('../lab/web/interaction.js');
+let checks=0;const eq=(a,b)=>{assert.equal(a,b);checks++};
+let d=new Transfer(),t=0;const send=(ratio,source='pipette',over=false,extra={})=>d.feed({present:true,x:.5,y:.5,ratio,...extra},source,over,t+=90);
+const start=()=>{d.reset();for(let r of [.7,.7,.1,.1])eq(send(r),null);eq(d.phase,'held');};
+start();eq(send(.1,null,false),null);eq(send(.1,null,true),null);eq(send(.7,null,true),null);eq(send(.7,null,true),'pipette');eq(d.phase,'idle');eq(send(.7,null,true),null);
+start();eq(send(.7,null,false),null);eq(d.phase,'idle');eq(send(.7,null,true),null);
+start();eq(send(.7,null,true),null);eq(send(.1,null,true),null);eq(send(.7,null,true),null);eq(send(.7,null,true),'pipette');
+start();eq(send(.7,null,true,{present:false}),null);eq(d.phase,'idle');eq(send(.7,null,true),null);
+start();eq(send(.1,null,true,{gesture:'thumb'}),null);eq(d.phase,'idle');
+start();t+=600;eq(send(.7,null,true),null);eq(d.phase,'idle');
+start();for(let i=0;i<101;i++)eq(send(.1,null,true),null);eq(d.phase,'idle');
+d.reset();eq(send(.1),null);eq(send(.1),null);eq(d.phase,'idle');eq(send(.7),null);eq(send(.7),null);eq(send(.1,'other'),null);eq(d.phase,'idle');
+start();eq(send(.1,null,true),null);eq(send(.7,null,true),null);eq(send(.7,null,false),null);eq(d.phase,'idle');
+start();eq(send(.7,null,true),null);eq(d.feed({present:true,x:.5,y:.5,ratio:.7},null,true,t-20),null);eq(d.phase,'idle');
+console.log(JSON.stringify({status:'pass',checks}));

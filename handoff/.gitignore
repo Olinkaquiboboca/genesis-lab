@@ -1,0 +1,14 @@
+# Local runtime evidence may be large. Review before explicitly committing any file.
+/evidence/runs/
+/state/cycle.lock
+/state/*.tmp
+__pycache__/
+*.pyc
+
+# Dados locais de operação e credenciais não devem ser enviados.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

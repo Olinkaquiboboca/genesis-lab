@@ -1,0 +1,38 @@
+{
+  "python": "3.13.5",
+  "tools_on_path": {
+    "codex": false,
+    "graphify": false,
+    "git": true,
+    "python3": true,
+    "node": true,
+    "ffmpeg": true,
+    "blender": false,
+    "chromium": true,
+    "firefox": false
+  },
+  "python_modules_in_current_interpreter": {
+    "cv2": true,
+    "mediapipe": false,
+    "numpy": true,
+    "playwright": true,
+    "onnxruntime": false,
+    "piper": false
+  },
+  "skill_dirs": {
+    "/tmp/genhandoff/genesis_lab/.agents/skills": [
+      "genesis-assets",
+      "genesis-audio",
+      "genesis-experience",
+      "genesis-gestures",
+      "genesis-map",
+      "genesis-orchestrate",
+      "genesis-qa",
+      "genesis-science"
+    ]
+  },
+  "rc8_files": 439,
+  "base_changed": [],
+  "base_missing": [],
+  "note": "Changes after G0 are expected; missing/changed at first run require review. No runtime, model or physical test inferred from this inventory."
+}

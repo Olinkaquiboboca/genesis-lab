@@ -1,0 +1,260 @@
+{
+  "version": "r2.0",
+  "sources": {
+    "HBB_GENE": "https://www.ncbi.nlm.nih.gov/gene/3043",
+    "HBB_VARIANT": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/",
+    "HBB_REVIEW": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
+    "HBB_SUS": "https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-falciforme/view",
+    "ABO_GENE": "https://www.ncbi.nlm.nih.gov/gene/28",
+    "ABO_REVIEW": "https://www.ncbi.nlm.nih.gov/books/NBK2267/",
+    "ABO_LIMITS": "https://www.ncbi.nlm.nih.gov/books/NBK2268/",
+    "OCA2_GENE": "https://www.ncbi.nlm.nih.gov/gene/4948/",
+    "OCA2_VARIANT": "https://www.ncbi.nlm.nih.gov/clinvar/variation/2677399/",
+    "OCA_REVIEW": "https://www.ncbi.nlm.nih.gov/books/NBK590568/",
+    "OCA2_MECHANISM": "https://pubmed.ncbi.nlm.nih.gov/25513726/",
+    "MEIOSIS": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis",
+    "LINKAGE": "https://www.genome.gov/genetics-glossary/Linkage"
+  },
+  "loci": {
+    "HBB": {
+      "chromosome": 11,
+      "alleles": {
+        "A": {
+          "label": "HbA",
+          "variant": "Referência no sítio c.20",
+          "fragment": "CCTGAGGAGAAG"
+        },
+        "S": {
+          "label": "HbS",
+          "variant": "NM_000518.5:c.20A>T (p.Glu7Val; Glu6Val na proteína madura)",
+          "fragment": "CCTGTGGAGAAG"
+        }
+      },
+      "refs": [
+        "HBB_GENE",
+        "HBB_VARIANT",
+        "HBB_REVIEW",
+        "HBB_SUS"
+      ],
+      "scope": "Somente alelos A e S; não contempla HbC, beta-talassemia, gravidade ou sintomas individuais.",
+      "outcomes": {
+        "A/A": {
+          "id": "HBB_AA",
+          "label": "Sem HbS no modelo",
+          "plain": "Não herdou a variante HbS estudada.",
+          "technical": "Duas cópias A no HBB; não exclui outras hemoglobinopatias.",
+          "clinical": "Não indica tratamento de doença falciforme com base neste resultado virtual.",
+          "route": "hbb_sem_hbs",
+          "refs": [
+            "HBB_VARIANT",
+            "HBB_REVIEW",
+            "HBB_SUS"
+          ],
+          "visual": null
+        },
+        "A/S": {
+          "id": "HBB_AS",
+          "label": "Traço falciforme",
+          "plain": "Herdou uma cópia S e uma A.",
+          "technical": "Expressão de HbA e HbS; geralmente sem manifestações típicas de HbSS. Complicações raras podem ocorrer.",
+          "clinical": "Exames de hemoglobinas e orientação genética podem esclarecer a condição.",
+          "route": "hbb_traco",
+          "refs": [
+            "HBB_VARIANT",
+            "HBB_REVIEW",
+            "HBB_SUS"
+          ],
+          "visual": null
+        },
+        "S/S": {
+          "id": "HBB_SS",
+          "label": "Anemia falciforme (HbSS)",
+          "plain": "Herdou duas cópias S.",
+          "technical": "HbS desoxigenada pode polimerizar, causando falcização, hemólise e vaso-oclusão; intensidade variável.",
+          "clinical": "Diagnóstico e acompanhamento especializado; existem intervenções como hidroxiureia conforme avaliação e protocolo.",
+          "route": "hbb_hbss",
+          "refs": [
+            "HBB_VARIANT",
+            "HBB_REVIEW",
+            "HBB_SUS"
+          ],
+          "visual": null
+        }
+      }
+    },
+    "ABO": {
+      "chromosome": 9,
+      "alleles": {
+        "A": {
+          "label": "A funcional",
+          "variant": "Classe funcional A, sem subalelo definido"
+        },
+        "B": {
+          "label": "B funcional",
+          "variant": "Classe funcional B, sem subalelo definido"
+        },
+        "O": {
+          "label": "O não funcional",
+          "variant": "Classe funcional O, sem subalelo definido"
+        }
+      },
+      "refs": [
+        "ABO_GENE",
+        "ABO_REVIEW",
+        "ABO_LIMITS"
+      ],
+      "scope": "Classes funcionais simplificadas; H (FUT1) funcional assumido; sem subgrupos, Rh, transfusões recentes ou compatibilidade clínica.",
+      "outcomes": {
+        "A/A": {
+          "id": "ABO_A",
+          "label": "Grupo A",
+          "plain": "Grupo sanguíneo ABO A.",
+          "technical": "Antígenos eritrocitários previstos no modelo: A. A e B são codominantes; O não gera antígenos A/B.",
+          "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+          "route": "abo_a",
+          "refs": [
+            "ABO_REVIEW",
+            "ABO_LIMITS"
+          ],
+          "visual": null
+        },
+        "A/O": {
+          "id": "ABO_A",
+          "label": "Grupo A",
+          "plain": "Grupo sanguíneo ABO A.",
+          "technical": "Antígenos eritrocitários previstos no modelo: A. A e B são codominantes; O não gera antígenos A/B.",
+          "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+          "route": "abo_a",
+          "refs": [
+            "ABO_REVIEW",
+            "ABO_LIMITS"
+          ],
+          "visual": null
+        },
+        "A/B": {
+          "id": "ABO_AB",
+          "label": "Grupo AB",
+          "plain": "Grupo sanguíneo ABO AB.",
+          "technical": "Antígenos eritrocitários previstos no modelo: A e B. A e B são codominantes; O não gera antígenos A/B.",
+          "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+          "route": "abo_ab",
+          "refs": [
+            "ABO_REVIEW",
+            "ABO_LIMITS"
+          ],
+          "visual": null
+        },
+        "B/B": {
+          "id": "ABO_B",
+          "label": "Grupo B",
+          "plain": "Grupo sanguíneo ABO B.",
+          "technical": "Antígenos eritrocitários previstos no modelo: B. A e B são codominantes; O não gera antígenos A/B.",
+          "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+          "route": "abo_b",
+          "refs": [
+            "ABO_REVIEW",
+            "ABO_LIMITS"
+          ],
+          "visual": null
+        },
+        "B/O": {
+          "id": "ABO_B",
+          "label": "Grupo B",
+          "plain": "Grupo sanguíneo ABO B.",
+          "technical": "Antígenos eritrocitários previstos no modelo: B. A e B são codominantes; O não gera antígenos A/B.",
+          "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+          "route": "abo_b",
+          "refs": [
+            "ABO_REVIEW",
+            "ABO_LIMITS"
+          ],
+          "visual": null
+        },
+        "O/O": {
+          "id": "ABO_O",
+          "label": "Grupo O",
+          "plain": "Grupo sanguíneo ABO O.",
+          "technical": "Antígenos eritrocitários previstos no modelo: nenhum A ou B (H permanece). A e B são codominantes; O não gera antígenos A/B.",
+          "clinical": "Na prática, tipagem, pesquisa de anticorpos e testes de compatibilidade são necessários; ABO sozinho não autoriza transfusão.",
+          "route": "abo_o",
+          "refs": [
+            "ABO_REVIEW",
+            "ABO_LIMITS"
+          ],
+          "visual": null
+        }
+      }
+    },
+    "OCA2": {
+      "chromosome": 15,
+      "alleles": {
+        "N": {
+          "label": "Cópia funcional no modelo",
+          "variant": "Sem a variante estudada; funcionalidade assumida"
+        },
+        "R136Ter": {
+          "label": "Variante de parada prematura",
+          "variant": "NM_000275.3:c.406C>T (p.Arg136Ter)"
+        }
+      },
+      "refs": [
+        "OCA2_GENE",
+        "OCA2_VARIANT",
+        "OCA_REVIEW",
+        "OCA2_MECHANISM"
+      ],
+      "scope": "Somente a variante R136Ter e uma cópia funcional assumida; não representa outras formas de albinismo, pigmentação normal, cor dos olhos ou gravidade visual.",
+      "outcomes": {
+        "N/N": {
+          "id": "OCA2_NN",
+          "label": "Sem a variante OCA2 estudada",
+          "plain": "Não herdou a variante estudada.",
+          "technical": "Duas cópias funcionais assumidas neste locus; outras causas não avaliadas.",
+          "clinical": "Resultado virtual não exclui albinismo por outras variantes.",
+          "route": "oca2_sem_variante",
+          "refs": [
+            "OCA2_VARIANT",
+            "OCA_REVIEW",
+            "OCA2_MECHANISM"
+          ],
+          "visual": {
+            "pigmentacao": "nao_determinada"
+          }
+        },
+        "N/R136Ter": {
+          "id": "OCA2_NR",
+          "label": "Portador da variante OCA2",
+          "plain": "Herdou uma cópia com a variante estudada.",
+          "technical": "Modelo recessivo; uma cópia funcional assumida. Não se deduz cor de pele/olhos.",
+          "clinical": "A orientação genética pode esclarecer a transmissão de variantes recessivas.",
+          "route": "oca2_portador",
+          "refs": [
+            "OCA2_VARIANT",
+            "OCA_REVIEW",
+            "OCA2_MECHANISM"
+          ],
+          "visual": {
+            "pigmentacao": "nao_determinada"
+          }
+        },
+        "R136Ter/R136Ter": {
+          "id": "OCA2_RR",
+          "label": "Albinismo oculocutâneo tipo 2 (modelo)",
+          "plain": "Duas cópias com a variante estudada podem reduzir a pigmentação.",
+          "technical": "Parada prematura prevista; perda de função bialélica de OCA2 compromete a regulação do ambiente melanosomal e a melanogênese. A expressão é variável.",
+          "clinical": "Avaliação oftalmológica, proteção solar e acompanhamento dermatológico fazem parte do cuidado individualizado.",
+          "route": "oca2_investigacao",
+          "refs": [
+            "OCA2_VARIANT",
+            "OCA_REVIEW",
+            "OCA2_MECHANISM"
+          ],
+          "visual": {
+            "pigmentacao": "reducao_variavel",
+            "cor_exata": null
+          }
+        }
+      }
+    }
+  }
+}

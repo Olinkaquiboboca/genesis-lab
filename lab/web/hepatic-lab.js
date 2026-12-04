@@ -1,0 +1,84 @@
+'use strict';
+/* R65: original vector schematics, not histological sections or quantitative simulations.
+   AASLD normal liver histology; PMC6448667; CPIC 2022 (PMC9287492). */
+const HepaticLab=(()=>{
+ const levels=['organ','tissue','cell'];
+ const facts={tissue:[['blood','Sinusoide','O sangue transporta o medicamento até perto dos hepatócitos. A parede fenestrada permite trocas com o espaço de Disse.'],['cells','Hepatócitos','As células hepáticas recebem substâncias do sangue e contêm enzimas que as transformam.'],['bile','Canalículo biliar','A bile é secretada por membranas de hepatócitos vizinhos. Este canal é separado do caminho do sangue.']],cell:[['nucleus','Núcleo','O DNA contém o gene CYP2C19. Variantes podem influenciar a função da enzima produzida.'],['er','Retículo endoplasmático','A CYP2C19 é uma enzima associada à membrana do retículo endoplasmático. Participa da bioativação do clopidogrel.'],['mito','Mitocôndrias','Fornecem energia para a célula. Não são o local principal da bioativação pela CYP2C19.']]};
+ const defaultFocus={tissue:'blood',cell:'er'};
+ function normalize(v){let level=levels.includes(v?.level)?v.level:'organ';return {level,focus:facts[level]?.some(x=>x[0]===v?.focus)?v.focus:defaultFocus[level]||null};}
+ function move(v,level){if(!levels.includes(level))throw Error('Escala hepática inválida');return normalize({level});}
+ function select(v,focus){let n=normalize(v);if(!facts[n.level]?.some(x=>x[0]===focus))throw Error('Estrutura fora da escala');return {level:n.level,focus};}
+ function fact(v){let n=normalize(v);return facts[n.level]?.find(x=>x[0]===n.focus)||null;}
+ const defs=`<defs><radialGradient id="hcy"><stop stop-color="#e8af86"/><stop offset="1" stop-color="#995c50"/></radialGradient><radialGradient id="hnu"><stop stop-color="#b9a6d5"/><stop offset="1" stop-color="#685d93"/></radialGradient><linearGradient id="hbl" x2="0" y2="1"><stop stop-color="#4d2738"/><stop offset=".5" stop-color="#8a3e46"/><stop offset="1" stop-color="#3c263a"/></linearGradient><radialGradient id="hrbc"><stop stop-color="#9f404a"/><stop offset=".62" stop-color="#e58079"/><stop offset="1" stop-color="#a8474c"/></radialGradient><linearGradient id="hmit"><stop stop-color="#e0a060"/><stop offset="1" stop-color="#9d5340"/></linearGradient><marker id="harrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f5ddad"/></marker></defs>`;
+ const group=(key,focus,body)=>`<g data-structure="${key}" opacity="${key===focus?1:.77}">${body}</g>`;
+ const label=(x,y,t)=>`<text x="${x}" y="${y}" fill="#f8e9d7" font-size="17" font-weight="650" font-family="system-ui,sans-serif" text-anchor="middle">${t}</text>`;
+ const outline=(focus,key)=>focus===key?'#ffe5a1':'#d5987c';
+ function tissue(f){let cells='';for(let row=0;row<2;row++)for(let j=0;j<6;j++){let x=70+j*93,y=row?269:70;cells+=`<path d="M${x-41} ${y-42}l39 -11 46 18 2 53 -43 25 -43 -20Z" fill="url(#hcy)" stroke="${outline(f,'cells')}" stroke-width="${f==='cells'?2.8:1.4}"/><ellipse cx="${x}" cy="${y}" rx="18" ry="16" fill="url(#hnu)" stroke="#c9b1d7"/><circle cx="${x+4}" cy="${y-3}" r="5" fill="#534875"/>`;}
+ let rbc='';for(let j=0;j<5;j++)rbc+=`<ellipse cx="${80+j*107}" cy="${166+(j%2?13:-6)}" rx="28" ry="13" transform="rotate(${j%2?-16:12} ${80+j*107} ${166+(j%2?13:-6)})" fill="url(#hrbc)" stroke="#ef9d90" stroke-width="1.3"/>`;
+ let endo='';for(let j=0;j<12;j++){let x=22+j*49;endo+=`<path d="M${x} 123h37M${x} 213h37" stroke="#c7b8cd" stroke-width="4" stroke-linecap="round"/>`;}
+ return group('cells',f,cells)+group('blood',f,`<rect x="18" y="132" width="574" height="72" rx="28" fill="url(#hbl)" stroke="${f==='blood'?'#ffe5a1':'#a76779'}" stroke-width="2"/>${rbc}${endo}<path d="M42 190H546" fill="none" stroke="#f5ddad" stroke-width="2" stroke-dasharray="7 9" marker-end="url(#harrow)"/><path d="M350 156v-45m-4 0h8" stroke="#f5ddad" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#harrow)"/>`)+group('bile',f,`<path d="M116 32v61m93 0V32m93 0v61m93 0V32m93 0v61M116 247v61m93 0v-61m93 0v61m93 0v-61m93 0v61" stroke="#203f35" stroke-width="10" stroke-linecap="round"/><path d="M116 32v61m93 0V32m93 0v61m93 0V32m93 0v61M116 247v61m93 0v-61m93 0v61m93 0v-61m93 0v61" stroke="${f==='bile'?'#e5f2a0':'#a4ca81'}" stroke-width="4" stroke-linecap="round"/>`)+label(305,19,'Placa de hepatócitos')+label(305,155,'Sangue · sinusoide')+label(305,328,'Placa de hepatócitos');}
+ function cell(f){let mit='';for(let [x,y,a] of [[157,92,-23],[447,94,28],[178,254,22],[448,240,-28]])mit+=`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="43" ry="19" fill="url(#hmit)" stroke="${f==='mito'?'#ffe5a1':'#f3bd81'}" stroke-width="2"/><path d="M-32 0q8 -24 16 0t16 0t16 0t16 0" fill="none" stroke="#723b42" stroke-width="3"/></g>`;
+ let er='';for(let j=0;j<5;j++)er+=`<path d="M${355+j*6} ${124+j*11}q53 -29 98 -5t47 21q-43 -14 -79 15t-66 12" fill="none" stroke="#416e69" stroke-width="11" stroke-linecap="round"/><path d="M${355+j*6} ${124+j*11}q53 -29 98 -5t47 21q-43 -14 -79 15t-66 12" fill="none" stroke="${f==='er'?'#a8ead0':'#81baaa'}" stroke-width="3" stroke-linecap="round"/>`;
+ return `<path d="M119 34Q88 55 76 116L63 223Q84 286 148 298L419 304Q505 288 534 241L547 113Q522 51 458 36Z" fill="url(#hcy)" stroke="#f5bd93" stroke-width="5"/><path d="M119 42Q92 63 84 118L72 220Q90 278 150 290L417 296Q496 282 525 238L538 116Q516 58 456 44Z" fill="none" stroke="#77484f" stroke-width="2"/>`+group('mito',f,mit)+group('nucleus',f,`<ellipse cx="264" cy="162" rx="81" ry="69" fill="url(#hnu)" stroke="${f==='nucleus'?'#ffe5a1':'#e1c5df'}" stroke-width="4"/><ellipse cx="264" cy="162" rx="73" ry="61" fill="none" stroke="#574e80" stroke-width="2"/><circle cx="248" cy="150" r="20" fill="#6a538c"/><path d="M213 186q23 -18 39 0t38 0m-68 -51q20 -14 36 -1t38 0" fill="none" stroke="#e2c6df" stroke-width="3" stroke-linecap="round"/>`)+group('er',f,er+`<g fill="#f6dda0" stroke="#243e41" stroke-width="1.5"><circle cx="414" cy="117" r="6"/><circle cx="453" cy="143" r="6"/><circle cx="391" cy="177" r="6"/></g>`)+`<path d="M565 164h-44" stroke="#f5ddad" stroke-width="3" marker-end="url(#harrow)"/>`+label(305,19,'Hepatócito · corte esquemático')+label(305,328,'Ouro: símbolos de enzimas CYP');}
+ function svg(v){let n=normalize(v);if(n.level==='organ')throw Error('O órgão usa o modelo anterior');return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 340" role="img" aria-label="${n.level==='tissue'?'Corte didático do tecido hepático, com sinusoide entre placas de células e canalículos entre hepatócitos':'Corte didático de hepatócito com núcleo, retículo endoplasmático e mitocôndrias'}">${defs}${n.level==='tissue'?tissue(n.focus):cell(n.focus)}</svg>`;}
+/* R66: independent procedural meshes, no patient data. The cutaway is an illustration, not a voxel reconstruction. */
+ const cameras={tissue:{yaw:.14,pitch:.23,distance:6.3,target:[0,0,0]},cell:{yaw:.10,pitch:.16,distance:6.1,target:[0,0,0]}};
+ function geometry(v){
+  const n=normalize(v);if(n.level==='organ')throw Error('Escala microscópica obrigatória');
+  const meshes={},objects=[];let count=0;
+  const add=(kind,group,p,stretch,color,rx=0,ry=0)=>objects.push({id:++count,kind,group,p,stretch,s:1,rx,ry,baseColor:color,color,focus:true});
+  // Mesh with explicit surface normals, including on open parametric cuts.
+  function patch(fn,rows,cols,inward=false){const vertices=[],indices=[];const sub=(a,b)=>a.map((x,i)=>x-b[i]);for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){let u=i/rows,v=j/cols,p=fn(u,v),a=sub(fn(u+.0001,v),fn(u-.0001,v)),b=sub(fn(u,v+.0001),fn(u,v-.0001)),q=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...q);vertices.push(...p,...(l>1e-9?q.map(x=>(inward?1:-1)*x/l):[0,0,1]));}for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){let a=i*(cols+1)+j,b=a+cols+1;if(inward)indices.push(a,b,a+1,a+1,b,b+1);else indices.push(a,a+1,b,a+1,b+1,b);}return {vertices:new Float32Array(vertices),indices:new Uint16Array(indices)};}
+  const tau=2*Math.PI,sp=(x,p)=>Math.sign(x)*Math.abs(x)**p;
+  // Sphere, softened polygonal hepatocyte and rear half-shell; slight pole offset avoids singular normals.
+  function ellipsoid(power=1,half=false,organic=0){return patch((u,v)=>{let t=.0001+(Math.PI-.0002)*u,a=(half?Math.PI:tau)*v+(half?Math.PI:0);let x=sp(Math.sin(t)*Math.cos(a),power),y=sp(Math.cos(t),power),z=sp(Math.sin(t)*Math.sin(a),power);let r=1+organic*(.48*Math.sin(5*x+2*y)*Math.cos(4*z-3*y)+.30*Math.sin(9*y+3*z)+.22*Math.cos(11*x-6*z));return [x*r,y*r,z*r];},16,24,half);}
+  // Rear cut is parameterized around the viewing axis; the rim uses exactly the same contour.
+  function contour(a){return 1+.043*Math.sin(3*a+.6)+.026*Math.cos(5*a-.4)+.014*Math.sin(8*a);}
+  function cut(u,a){let r=Math.sin(u*Math.PI/2)*contour(a);return [r*Math.cos(a),r*Math.sin(a),-Math.cos(u*Math.PI/2)*(1+.035*Math.sin(5*a)*Math.sin(u*Math.PI/2))];}
+  function tube(path,r=.055,rows=22,cols=8){return patch((u,v)=>{let p=path(u),a=path(u-.0001),b=path(u+.0001),d=b.map((x,i)=>x-a[i]),l=Math.hypot(...d)||1;d=d.map(x=>x/l);let ref=Math.abs(d[2])>.9?[0,1,0]:[0,0,1],q=[d[1]*ref[2]-d[2]*ref[1],d[2]*ref[0]-d[0]*ref[2],d[0]*ref[1]-d[1]*ref[0]],ql=Math.hypot(...q)||1;q=q.map(x=>x/ql);let w=[d[1]*q[2]-d[2]*q[1],d[2]*q[0]-d[0]*q[2],d[0]*q[1]-d[1]*q[0]];return p.map((x,i)=>x+r*(q[i]*Math.cos(tau*v)+w[i]*Math.sin(tau*v)));},rows,cols);}
+  meshes.sphere=ellipsoid();meshes.poly=ellipsoid(.64,false,.035);meshes.organic=ellipsoid(1,false,.065);meshes.shell=patch((u,v)=>cut(.0001+.9999*u,tau*v),22,56,true);
+  const c={cyto:[.68,.39,.33],mem:[.88,.62,.48],nuc:[.53,.43,.72],nucleolus:[.72,.57,.83],blood:[.40,.13,.19],rbc:[.84,.26,.28],endo:[.70,.58,.72],bile:[.53,.77,.35],er:[.25,.67,.61],mito:[.83,.43,.20],crista:[.98,.72,.38],enzyme:[.98,.82,.38]};
+  if(n.level==='tissue'){
+   // Two neighboring plates, one cell deep in the illustrated section. The open sinusoid is between them.
+   add('poly','blood',[0,0,-.66],[2.65,.48,.20],c.blood);
+   for(let side of [-1,1]){for(let j=0;j<4;j++){let x=(j-1.5)*1.28,y=side*1.02;add('poly','cells',[x,y,-.08],[.64,.52,.69],c.cyto.map((v,i)=>v*(.94+.07*Math.sin(j*2.3+side+i))));add('sphere','cells',[x,y,.56],[.23,.22,.12],c.nuc);add('sphere','cells',[x+.05,y+.04,.66],[.075,.07,.045],c.nucleolus);}
+    for(let j=0;j<8;j++){let x=(j-3.5)*.65;add('sphere','blood',[x,side*.46,-.09],[.29,.055,.45],c.endo);}
+    for(let j=0;j<3;j++){let x=(j-1)*1.28;add('sphere','bile',[x,side*1.02,.40],[.075,.30,.20],c.bile);}}
+   for(let j=0;j<5;j++)add('rbc','blood',[(j-2)*.94,.05*Math.sin(j*2),.05+.12*(j%2)],[.31,.31,.31],c.rbc,1.12+j*.11,j*.44);
+  }else{
+   // Open front, rear hemisphere; organelles are inside the visible cut, not behind an opaque outer membrane.
+   add('shell','context',[0,0,-.05],[2.26,1.53,1.18],c.cyto);
+   meshes.rim=tube(u=>{const p=cut(1,tau*u);return [2.26*p[0],1.53*p[1],-.05];},.065,72,8);
+   add('rim','context',[0,0,0],[1,1,1],c.mem);
+   add('organic','nucleus',[-.71,.16,.03],[.79,.73,.52],c.nuc);
+   add('sphere','nucleus',[-.80,.22,.48],[.24,.22,.13],c.nucleolus);
+   // A few small cytoplasmic inclusions provide depth cues, not an organelle inventory.
+   for(let [x,y,z,r] of [[-1.75,.15,.0,.10],[-1.38,-.34,.18,.08],[-.31,-.85,.14,.12],[.08,1.03,.10,.09],[1.69,-.51,.12,.10]])add('sphere','context',[x,y,z],[r,r,r],[.81,.57,.33]);
+   // Smooth ER tubules and symbolic membrane-associated CYP markers, not molecular docking.
+   for(let j=0;j<5;j++){let k='er'+j;meshes[k]=tube(u=>[.25+1.35*u,.62-j*.28+.095*Math.sin(tau*u*1.55+j*.6),.18+.10*Math.cos(tau*u+j*.5)],.062,30,9);add(k,'er',[0,0,0],[1,1,1],c.er);if(j<4)add('sphere','er',[.65+j*.19,.62-j*.28+.095*Math.sin(tau*((.40+j*.19)/1.35)*1.55+j*.6),.31],[.10,.11,.10],c.enzyme);}
+   for(let j=0;j<4;j++){const k='er-link'+j,x=j%2? .25:1.60,y=.62-j*.28;const endY=y+.095*Math.sin(tau*(j%2?0:1)*1.55+j*.6),nextY=y-.28+.095*Math.sin(tau*(j%2?0:1)*1.55+(j+1)*.6);const endZ=.18+.10*Math.cos(tau*(j%2?0:1)+j*.5),nextZ=.18+.10*Math.cos(tau*(j%2?0:1)+(j+1)*.5);meshes[k]=tube(u=>[x+(j%2?-.09:.09)*Math.sin(Math.PI*u),endY+(nextY-endY)*u,endZ+(nextZ-endZ)*u],.062,12,9);add(k,'er',[0,0,0],[1,1,1],c.er);}
+   for(let [i,x,y,a] of [[0,-1.46,.87,.1],[1,-1.38,-.83,-.1],[2,.55,-1.0,.1],[3,1.60,.78,.1]]){add('organic','mito',[x,y,.10],[.43,.19,.23],c.mito,0,a);let k='crista'+i;meshes[k]=tube(u=>[x-.29+.58*u,y+.075*Math.sin(tau*u*3),.30+.03*Math.sin(Math.PI*u)],.032,30,7);add(k,'mito',[0,0,0],[1,1,1],c.crista);}
+  }
+  return {meshes,objects:highlight(objects,n.focus)};
+ }
+ function highlight(objects,focus){return objects.map(o=>({...o,color:o.baseColor.map(x=>o.group===focus?Math.min(1,x*1.16+.045):o.group==='context'?x:x*.78),focus:o.group===focus||o.group==='context'}));}
+ // R67: finite, qualitative storyboard. One symbol is not a molecule count.
+ const stages={
+  tissue:[
+   {title:'01 · Pelo sangue',copy:'O clopidogrel chega dissolvido no sangue, não dentro das hemácias. Acompanhe o símbolo azul pelo sinusoide.',focus:'blood',label:'Clopidogrel'},
+   {title:'02 · Na interface',copy:'O sangue passa junto à parede fenestrada do sinusoide. Substâncias podem alcançar o espaço de Disse.',focus:'blood',label:'Clopidogrel'},
+   {title:'03 · Até a célula',copy:'O medicamento pode entrar no hepatócito. O canalículo biliar é outra via, não a entrada do medicamento pelo sangue.',focus:'cells',label:'Clopidogrel'}],
+  cell:[
+   {title:'01 · Chegada',copy:'No hepatócito, o medicamento pode seguir rotas metabólicas distintas. Acompanhe aqui a rota das CYP.',focus:'er',label:'Clopidogrel'},
+   {title:'02 · Primeira etapa',copy:'Enzimas CYP participam da transformação em 2-oxo-clopidogrel, um intermediário. O símbolo muda de cor e forma.',focus:'er',label:'Intermediário 2-oxo'},
+   {title:'03 · Segunda etapa',copy:'As CYP participam da formação do metabólito ativo. Grande parte do clopidogrel segue outra rota, pela CES1, sem bioativação.',focus:'er',label:'Metabólito ativo'}]};
+ const quiz={tissue:{question:'Por onde o medicamento chega ao hepatócito?',choices:['Pelo sangue','Pelo canalículo biliar'],correct:0,why:'O sinusoide traz sangue; os canalículos transportam bile.'},cell:{question:'Qual estrutura abriga a CYP2C19?',choices:['Mitocôndria','Retículo endoplasmático'],correct:1,why:'A CYP2C19 está associada à membrana do retículo endoplasmático.'}};
+ const tokenColors=[[.30,.89,1],[1,.66,.29],[.70,.98,.45]];
+ const tokenCSS=['#50e5ff','#ffb24d','#b7f977'];
+ const paths={tissue:[[[[-2.20,0,.40],[2.12,0,.40]],[[36,176],[565,176]]],[[[2.12,0,.40],[1.92,.40,.48]],[[565,176],[532,125]]],[[[1.92,.40,.48],[1.92,.85,.76]],[[532,125],[535,85]]]],cell:[[[[2.12,-.38,.50],[1.73,-.13,.65],[1.42,.36,.62]],[[526,194],[490,176],[461,128]]],[[[1.42,.36,.62],[1.12,.48,.62],[.85,.65,.58]],[[461,128],[440,120],[412,117]]],[[[.85,.65,.58],[1.12,.38,.63],[1.43,.08,.63]],[[412,117],[443,143],[472,171]]]]};
+ function sample(level,step,progress){if(!stages[level]||!Number.isInteger(step)||step<0||step>=3||!Number.isFinite(progress))throw Error('Fenômeno inválido');let t=Math.max(0,Math.min(1,progress));const lerp=points=>{let u=t*(points.length-1),i=Math.min(points.length-2,Math.floor(u)),f=u-i;return points[i].map((x,j)=>x+(points[i+1][j]-x)*f);};const type=level==='cell'?Math.max(0,step-(t<.68?1:0)):0;return {level,step,t,p:lerp(paths[level][step][0]),xy:lerp(paths[level][step][1]),type,shape:type===0?'circle':type===1?'diamond':'double',color:tokenColors[type],css:tokenCSS[type],label:stages.cell[type].label};}
+ function animateObjects(objects,frame){if(!frame)return objects;let out=objects.map(o=>{if(frame.level!=='tissue'||o.kind!=='rbc')return o;const x=((o.p[0]+2.35+(frame.step===0?frame.t:1)*2.0)%4.7+4.7)%4.7-2.35;const fade=Math.min(1,(2.35-Math.abs(x))/.23);return {...o,p:[x,o.p[1],o.p[2]],stretch:o.stretch.map(v=>v*Math.max(.12,fade))};});const size=frame.type===1?.115:.135;let marker={id:10001,kind:'sphere',group:'context',p:frame.p,stretch:frame.type===1?[size*.78,size*1.42,size]:[size,size,size],s:1,rx:0,ry:0,color:frame.color,focus:true};out.push(marker);if(frame.type===2)out.push({...marker,id:10002,p:[frame.p[0]+.15,frame.p[1]+.07,frame.p[2]],stretch:[.085,.085,.085]});return out;}
+ function overlay(frame){if(!frame)return '';const [x,y]=frame.xy,c=frame.css,shape=frame.type===1?`<path d="M0 -9L8 0 0 9 -8 0Z" fill="${c}"/>`:`<circle r="8" fill="${c}"/>${frame.type===2?`<circle cx="10" cy="-4" r="5" fill="${c}"/>`:''}`;return `<g class="r67-token" transform="translate(${x} ${y})" stroke="#142b33" stroke-width="1.5"><circle r="13" fill="none" stroke="${c}" stroke-width="2"/>${shape}</g>`;}
+ return {levels,facts,normalize,move,select,fact,svg,geometry,highlight,cameras,stages,quiz,sample,animateObjects,overlay};
+})();
+if(typeof module!=='undefined')module.exports=HepaticLab;

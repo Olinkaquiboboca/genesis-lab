@@ -1,0 +1,9 @@
+# Project scope only. Trust this folder after inspecting it. No credentials or MCP endpoints.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+default_subagent_model = "gpt-6-sol"
+default_subagent_reasoning_effort = "medium"
+# Roles below explicitly specify the model. Check actual catalog before running.

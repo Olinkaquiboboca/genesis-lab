@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/Olinkaquiboboca/genesis-lab.git",
+  "remote": "origin",
+  "accepted_urls": [
+    "https://github.com/Olinkaquiboboca/genesis-lab.git",
+    "git@github.com:Olinkaquiboboca/genesis-lab.git",
+    "ssh://git@github.com/Olinkaquiboboca/genesis-lab.git"
+  ],
+  "checkpoint_branch": "codex/rc8-rebuild",
+  "push_owner": "supervisor",
+  "automatic_push_by_batch_runner": false,
+  "force_push": false,
+  "merge_to_default_branch": false
+}
